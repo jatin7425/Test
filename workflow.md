@@ -1,6 +1,6 @@
 # Thunder Boy bilingual recreation workflow
 
-Use this workflow to recreate the existing comic in English and Hindi. Read the original before making pages. Use the AI-generated Chapter 1 artwork as the visual reference for the remake.
+Chapter 1 is complete. Leave all its files unchanged. Start with Chapter 2 and repeat this workflow for every remaining chapter in order, in English and Hindi. Read the original before making pages. Use Chapter 1 for style and the last completed chapter for continuity. Resolve accidental visual differences using the saved reference sheets.
 
 ## 1. Read the source in comics-admin
 
