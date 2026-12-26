@@ -18,13 +18,27 @@ Keep one row per text element in working notes. Include silent panels with an em
 
 Preserve panel boundaries, camera angles, expressions, gestures, timing, reveals and page turns. Track the position of characters, props, clothing, injuries and light sources between panels. Match each line to its speaker and balloon. Compare the complete map to both originals before starting production.
 
-## 3. Create and save references before drawing any pages
+## 3. Reuse the original reference sheets
+
+Open the relevant sheets below before planning new artwork. These nine originals define the recurring cast and locations.
+
+- [Arya Sharma](character%20reference/Arya%20Sharma.png)
+- [Grey Tabby Cat Pose Sheet](character%20reference/Grey%20Tabby%20Cat%20Pose%20Sheet.png)
+- [Ishita Sharma](character%20reference/Ishita%20Sharma.png)
+- [Maa’s Warm Character Reference Sheet](character%20reference/Maa%E2%80%99s%20Warm%20Character%20Reference%20Sheet.png)
+- [Papa Character Sheet_ Expressions and Poses](character%20reference/Papa%20Character%20Sheet_%20Expressions%20and%20Poses.png)
+- [Comic Rooftop Nightscape_ City Views](place%20reference/Comic%20Rooftop%20Nightscape_%20City%20Views.png)
+- [Cozy Indian Apartment Interior](place%20reference/Cozy%20Indian%20Apartment%20Interior.png)
+- [Futuristic Biotech Laboratory Interior](place%20reference/Futuristic%20Biotech%20Laboratory%20Interior.png)
+- [Ishita’s Cozy Bedroom Workspace Design Sheet](place%20reference/Ishita%E2%80%99s%20Cozy%20Bedroom%20Workspace%20Design%20Sheet.png)
+
+Check for newer sheets too. If existing images cover the chapter, skip steps 2 and 3. A new chapter, camera angle or lighting change alone does not require another sheet.
 
 1. Inventory the chapter’s characters, outfits, recurring props, locations and power effects. Match each to an existing sheet in GitHub. Reuse matching designs across chapters. Preserve intentional story changes and record when they first appear.
-2. Generate missing reference images first. For a character include front, profile, back, expressions, outfit colors and accessory placement. For a location include a wide view, reverse view, entrances, landmarks and lighting. For props and powers show scale, distinctive details and each relevant state. Use the nearest existing sheets as image inputs.
+2. Only create a sheet for a new recurring design or lasting change required by the source. Record the gap first. For a character include front, profile, back, expressions, outfit colors and accessory placement. For a location include a wide view, reverse view, entrances, landmarks and lighting. For props and powers show scale, distinctive details and each relevant state. Use the nearest existing sheets as image inputs.
 3. Check the views against one another and the last completed scene. Correct inconsistent proportions, mirrored accessories or impossible layouts before use. Save new PNGs with descriptive versioned names in `character reference/`, `place reference/` or `prop reference/`. Keep older versions.
 4. In each chapter’s `continuity.md`, list the exact reference paths, scene and page ranges, starting state, intentional changes and ending state. Record unresolved conflicts separately. Commit the sheets and notes to GitHub and verify the remote commit contains them before producing pages. If saving fails, retain local work and report the blocker.
-5. Attach the relevant saved images to every generation. For Arya, use [the original sheet](character%20reference/Arya%20Sharma.png) for anatomy, watch on his left wrist and bracelets on his right. Use [the lighting study](character%20reference/Arya%20Sharma%20lighting%20v1.png) for daylight, warm interiors and electrical light. Follow the scene notes for backpack presence and power activation.
+5. Attach the relevant saved images to every generation. For Arya, use [the original sheet](character%20reference/Arya%20Sharma.png) for anatomy, watch on his left wrist and bracelets on his right. Optionally consult [the supplemental lighting study](character%20reference/Arya%20Sharma%20lighting%20v1.png) for color only. The original Arya sheet takes precedence. Follow the scene notes for backpack presence and power activation.
 
 ## 4. Create one shared art master
 
