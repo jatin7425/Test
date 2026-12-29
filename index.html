@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thunder Boy | Comic reader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c14;color:#f4f6fb;font:15px system-ui,sans-serif;--gold:#ffce39;--line:#2b3445}
+header,footer,nav,.brand,main{display:flex;align-items:center;justify-content:center}
+header,footer{background:#0d121d;gap:16px;padding:12px 4%;border-bottom:1px solid var(--line)}
+header{justify-content:space-between;min-height:76px}
+.brand{font:italic 1000 clamp(21px,3vw,30px) Arial,sans-serif;letter-spacing:-1.5px;text-shadow:2px 3px #243958;white-space:nowrap}
+.brand span{color:var(--gold)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.brand svg{width:34px;height:40px;fill:var(--gold);stroke:none}
+nav{gap:10px}
+button,select{cursor:pointer;border:1px solid #354059;border-radius:9px;background:#192132;color:inherit;font:600 14px system-ui;padding:0 12px;height:42px}
+button{display:grid;place-items:center}
+button:not(:disabled):hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.33;cursor:default}
+main{min-height:calc(100dvh - 145px);padding:16px 0;background:radial-gradient(ellipse at center,#182b48,transparent 72%)}
+img{display:block;height:calc(100dvh - 177px);max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 22px #0008)}
+body.large img{width:min(100%,1024px);height:auto}
+body.large main{padding:0 0 70px}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--line);height:69px}
+#progress{position:absolute;top:-2px;left:0;background:var(--gold);height:3px}
+#next{background:var(--gold);color:#10141d}
+output{font-variant-numeric:tabular-nums;text-align:center;min-width:110px;font-weight:600}
+#zoom[aria-pressed=true]{color:var(--gold)}
+@media(max-width:620px){
+header{flex-direction:column;gap:7px;padding:5px 0 10px}
+nav{gap:6px}select{padding:0 6px}
+main{min-height:calc(100dvh - 174px)}
+img{height:calc(100dvh - 206px)}
+}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1H30L18 16H29L3 39L12 21H2Z"/></svg>THUNDER<span>BOY</span></div>
+<nav aria-label="Reader settings">
+<select id="chapter" aria-label="Chapter"></select>
+<select id="language" aria-label="Language"><option value="english">English</option><option value="hindi">Hindi</option></select>
+<button id="zoom" title="Toggle full width" aria-label="Full width" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+</nav>
+</header>
+<main><img id="art" alt="Comic cover"></main>
+<footer>
+<div id="progress"></div>
+<button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+</footer>
+<script>
+const chapters = {"1":14};
+const chapter=document.querySelector('#chapter'), language=document.querySelector('#language');
+const art=document.querySelector('#art'), zoom=document.querySelector('#zoom');
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+const ids=Object.keys(chapters);
+for(const id of ids) chapter.add(new Option('Chapter '+id,id));
+let page=0;
+function render(){
+  const count=chapters[chapter.value];
+  const label=page===0?'Cover':'Page '+page+' of '+(count-1);
+  art.alt='Chapter '+chapter.value+' · '+language.selectedOptions[0].text+' · '+label;
+  art.src='comics/chapter '+chapter.value+'/'+language.value+'/'+page+'.png';
+  document.querySelector('output').textContent=label;
+  document.querySelector('#progress').style.width=(100*(page+1)/count)+'%';
+  prev.disabled=page===0 && chapter.selectedIndex===0;
+  next.disabled=page===count-1 && chapter.selectedIndex===ids.length-1;
+  window.scrollTo(0,0);
+}
+function turn(step){
+  if((step>0?next:prev).disabled) return;
+  page+=step;
+  if(page>=chapters[chapter.value]){chapter.selectedIndex++;page=0}
+  if(page<0){chapter.selectedIndex--;page=chapters[chapter.value]-1}
+  render();
+}
+chapter.onchange=()=>{page=0;render()};
+language.onchange=render;
+prev.onclick=()=>turn(-1);
+next.onclick=()=>turn(1);
+zoom.onclick=()=>zoom.setAttribute('aria-pressed',document.body.classList.toggle('large'));
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight')turn(1);
+  if(e.key==='ArrowLeft')turn(-1);
+});
+render();
+</script>
+</html>
